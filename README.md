@@ -133,28 +133,40 @@ python3 tools/build_release.py --interactive
 ## Privacy
 
 - Your Spotify login stays in this browser's local storage and is sent only to Spotify (PKCE, no client secret).
-- The song title and artist go to lrclib.net while the Lyrics window is open.
+- The song title and artist go to lrclib.net while the Lyrics window is open (local audio filenames are never sent).
 - Spotify no longer names genres for artists, so the atlas looks an artist up on MusicBrainz by name, and on Wikidata by Spotify id when MusicBrainz is busy or lists nothing. Once per artist; one menu switch turns both off.
-- Fonts load from Google Fonts; the MilkDrop engine loads from unpkg and is hash-checked.
-- Nothing else leaves the page.
+- The MilkDrop engine (`vendor/butterchurn.min.js`) and 4 preset packs load locally from `vendor/` first (with hash-checked unpkg only as fallback); retro fonts (`VT323`, `Silkscreen`) load from Google Fonts.
+- Optional party discovery in **DayCut!** queries public iTunes Search, TVMaze, CheapShark, Wikipedia, and Steam CDN endpoints when you search or roll new heats.
+- Nothing else leaves the page; your local files, skins, simfiles, stages, and photos stay strictly in your browser.
 
 ## Credits
 
-DayAmp stands on other people's work.
+DayAmp stands on a mountain of other people's work, archives, and rabbit holes.
 
-- **[MilkDrop](https://www.geisswerks.com/milkdrop/)** by Ryan Geiss, the visualizer all of this descends from, and **[butterchurn](https://github.com/jberg/butterchurn)** by Jordan Berg, the WebGL version DayAmp runs, with its presets (MIT). `vendor/butterchurn.min.js` is 2.6.7 with one shader fix, described in `vendor/butterchurn-2.6.7.stepgen.patch.md`.
+### Audio, Visuals & Rhythm Formats
+- **[MilkDrop](https://www.geisswerks.com/milkdrop/)** by Ryan Geiss, the visualizer all of this descends from, and **[butterchurn](https://github.com/jberg/butterchurn)** by Jordan Berg, the WebGL2 version DayAmp runs, with its presets (MIT). `vendor/butterchurn.min.js` is 2.6.7 with one GLSL scoping fix, described in `vendor/butterchurn-2.6.7.stepgen.patch.md`.
+- **[projectM Cream of the Crop](https://github.com/projectM-visualizer/presets-cream-of-the-crop)** curators and **[ansorre](https://github.com/ansorre/tens-of-thousands-milkdrop-presets-for-butterchurn)** for curating and converting classic MilkDrop preset archives to Butterchurn JSON (`tools/fetch_cotc_presets.py`).
 - **Winamp** by Nullsoft, whose look and skin format this is a homage to. No original skin art is used.
-- **[Webamp](https://webamp.org/)** and the **[Winamp Skin Museum](https://skins.webamp.org/)** by Jordan Eldredge, which keep the classic skins alive.
-- **[Every Noise at Once](https://everynoise.com)** by Glenn McDonald. The Noise Atlas is a tribute to it, and it plays his "The Sound of ..." playlists.
-- **[Etterna](https://etternaonline.com/)** and its contributors: the timing windows, the Wife3 score, the grades, the MSD difficulty scale and the pattern names all follow Etterna.
-- **[StepMania](https://www.stepmania.com/)**, whose simfile format the step window reads.
-- **M.U.G.E.N** by Elecbyte, whose stage format the backdrop reads.
-- **[UltraStar](https://usdx.eu/format/)**, whose .txt chart format Sing reads, and **[UltraStar Play](https://github.com/UltraStar-Deluxe/Play)** (MIT), whose way of judging each beat once Sing follows.
-- **[dywapitchtrack](https://schmittmachine.com/dywapitchtrack/)** by Antoine Schmitt (MIT): Sing's wavelet pitch reader is a port of it, with its licence text in `src/js/sing-pitch.js`.
-- **[LRCLIB](https://lrclib.net)** for lyrics.
+- **[Webamp](https://webamp.org/)** and the **[Winamp Skin Museum](https://skins.webamp.org/)** by Jordan Eldredge, which keep classic `.wsz` skins alive.
+- **[Every Noise at Once](https://everynoise.com)** by Glenn McDonald. The Noise Atlas is a tribute to it, and plays his "The Sound of ..." playlists.
+- **[Etterna](https://etternaonline.com/)** and its contributors: the timing windows, Wife3 score, grades, MSD difficulty scale, and pattern names all follow Etterna.
+- **[StepMania](https://www.stepmania.com/)**, whose `.sm`/`.ssc` simfile format the step window reads.
+- **M.U.G.E.N** by Elecbyte, whose `.def`/`.sff`/`.air` stage format the backdrop reads via our data-only reader (`vendor/stepgen-mugen.js`, MIT) and MilkDrop preset validator (`src/js/milk-guard.js`).
+- **[UltraStar](https://usdx.eu/format/)**, whose `.txt` chart format Sing reads, and **[UltraStar Play](https://github.com/UltraStar-Deluxe/Play)** (MIT), whose per-beat judging Sing follows.
+- **[dywapitchtrack](https://schmittmachine.com/dywapitchtrack/)** by Antoine Schmitt (MIT): Sing's wavelet pitch reader is a port of it, with its license text in `src/js/sing-pitch.js`.
+- **[Mutopia Project](https://www.mutopiaproject.org/)**, **OpenScore / PDMX v9** ([Zenodo](https://zenodo.org/records/15571083)), and **[tactilegalactic/public-domain-midi](https://github.com/tactilegalactic/public-domain-midi)** for the public-domain classical & ragtime MIDI scores in `vendor/pd-piano-pack.js` (full provenance in `vendor/pd-piano-pack.NOTICE.txt`).
+
+### Archives, Phreak History & Weird Machines
+- **[textfiles.com](http://textfiles.com/)** by **Jason Scott** — the massive, irreplaceable archive of 1980s and 1990s BBS, hacker, and phreak `.txt` zines that directly inspired DayAmp's 1992 ANSI BBS, `.TXT` library, and Bell System Phreak Archive.
+- **[Evan Doorbell](https://evan-doorbell.com/)** (*Phone Trips*) and **Phil Lapsley** (*[Exploding the Phone](https://explodingthephone.com/)*) for preserving the audio, history, and engineering of the analog Bell System network, alongside the **1960 Bell System Technical Journal (BSTJ)** signaling specs and **Phone Losers of America (RBCP)** culture nods.
+- **The Conet Project** for documenting shortwave numbers stations (UVB-76, Lincolnshire Poacher, Swedish Rhapsody).
+- **The LangSec / Weird Machines community** (Sergey Bratus, Meredith L. Patterson, Halvar Flake), **Ange Albertini** (file-format polyglot research), **Ville-Matias Heikkilä (viznut)** (Bytebeat), **Urban Müller** (Brainfuck), and **Stephen Wolfram & Matthew Cook** (Rule 110 universality), who inspired the Weird Machines Lab.
+
+### Databases, Maps & Fonts
+- **[LRCLIB](https://lrclib.net)** for synced lyrics.
 - **[MusicBrainz](https://musicbrainz.org/)** and **[Wikidata](https://www.wikidata.org/)** for artist genres.
-- **[StepMania Online](https://stepmaniaonline.net/)**, **[Etterna Online](https://etternaonline.com/)** and **[Zenius-I-Vanisher](https://zenius-i-vanisher.com/)**, which the chart finder links to.
-- **Data-only M.U.G.E.N. stage reader** (`vendor/stepgen-mugen.js`, MIT) and MilkDrop preset validator (`src/js/milk-guard.js`).
+- **U.S. Census Bureau (2024 Gazetteer)** and **Natural Earth** for public-domain city and ZCTA coordinates powering the zero-tile Area-Code Map.
+- **[StepMania Online](https://stepmaniaonline.net/)**, **[Etterna Online](https://etternaonline.com/)**, **[Zenius-I-Vanisher](https://zenius-i-vanisher.com/)**, **[USDB](https://usdb.animux.de/)**, and **[UltraStar ES](https://ultrastar-es.org/)**, which the chart finder and optional userscript link to.
 - **VT323** and **Silkscreen** fonts (SIL Open Font License).
 
 DayAmp is not affiliated with or endorsed by Spotify. It uses the Spotify Web API and Web Playback SDK under Spotify's developer terms.
