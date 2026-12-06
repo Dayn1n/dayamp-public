@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DayAmp Twitch Authorization</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090d1a;color:#eaf2ff;font:14px/1.45 "Segoe UI",Tahoma,sans-serif;padding:20px;box-sizing:border-box}
+  .cb_card{max-width:380px;width:100%;padding:18px 20px;border-radius:8px;background:#101832;border:1px solid #4c64b8;text-align:center}
+  .cb_card h1{margin:0 0 8px;font-size:16px;color:#5ef2ff}
+  .cb_card p{margin:0;color:#cfe0ff;font-size:13px}
+</style>
+</head>
+<body>
+<div class="cb_card">
+  <h1>DayAmp Twitch Setup</h1>
+  <p id="cb_status">Completing sign-in...</p>
+</div>
+<script>
+"use strict";
+(() => {
+  const sp = new URLSearchParams(location.search);
+  const clamp = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+  const payload = {
+    type: "dayamp-twitch-oauth-cb",
+    code: clamp(sp.get("code"), 512),
+    state: clamp(sp.get("state"), 256),
+    error: clamp(sp.get("error"), 128),
+    error_description: clamp(sp.get("error_description"), 256)
+  };
+  try{ history.replaceState(null, "", location.pathname); }catch{}
+  const el = document.getElementById("cb_status");
+  let delivered = false;
+  try{
+    if(window.opener && !window.opener.closed && window.opener !== window){
+      window.opener.postMessage(payload, location.origin);
+      delivered = true;
+    }
+  }catch{}
+  if(el){
+    el.textContent = delivered
+      ? (payload.error ? "Authorization canceled. Return to DayAmp - you may close this window." : "Authorization sent back to DayAmp. You may close this window.")
+      : "No parent DayAmp window found. Return to DayAmp and try again.";
+  }
+  if(delivered){
+    try{ window.close(); }catch{}
+  }
+})();
+</script>
+</body>
+</html>

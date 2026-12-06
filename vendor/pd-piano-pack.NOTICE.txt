@@ -1,0 +1,72 @@
+DayAmp Curated Public-Domain Piano MIDI Pack - Provenance & Notices
+====================================================================
+
+Source Repository: https://github.com/tactilegalactic/public-domain-midi
+Pinned Commit:     09b39605e6654f3e71756ce19c1b505d63f90054
+Total Files:       36 (543675 raw MIDI bytes)
+Territorial Scope: Conservative US pre-1929 product filter with explicit
+                   per-edition Public Domain or CC0-1.0 source declarations.
+                   Documented candidates only; not independent legal certification
+                   or worldwide public-domain clearance.
+
+Upstream NOTICE (including PDMX v9 CC-BY-4.0 compilation attribution):
+---------------------------------------------------------------------
+MIDI edition rights are recorded individually in catalog.json (exported as
+provenance.json). Source creators and contributors are retained there.
+
+PDMX v9: Phillip Long, Zachary Novack, Julian McAuley, and Taylor
+Berg-Kirkpatrick. Published June 1, 2025.
+https://zenodo.org/records/15571083
+The dataset compilation is licensed under Creative Commons Attribution 4.0:
+https://creativecommons.org/licenses/by/4.0/
+This collection selects independently Public Domain / CC0 score editions
+and redistributes unchanged MIDI members. It extracts selected metadata and
+adds classification, rights reviews, and a compact player index. The PDMX
+compilation license is not used as evidence of the individual MIDI licenses.
+Exact archive checksums, edition identifiers and source credits are retained
+in catalog.json and evidence/pdmx-v9.json.
+
+Other source-specific permissions and attribution records are preserved in
+PROVENANCE.md, catalog.json and evidence/. Research notes and quoted source
+declarations do not relicense third-party prose or unrelated music editions.
+
+Per-File Provenance Table:
+--------------------------
+| ID | Lane | Title | Composer | Anchor | License | Source / Contributor | Bytes | SHA-256 | Notes | CC64 | Source URL |
+| --- | --- | --- | --- | ---: | --- | --- | ---: | --- | ---: | --- | --- |
+| C01 | classical | Das Wohltemperierte Clavier I, Praeludium II - BWV 847 | J. S. Bach | 1866 | Public Domain | Mutopia Project (Davide Castellone) | 9106 | 9e29d5b640d8 | 1090 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=550 |
+| C02 | classical | Little Prelude in C major, BWV 933 | Johann Sebastian Bach | 1890 | CC0-1.0 | MuseScore contributor / PDMX v9 (OpenScore Transcriptions) | 5070 | d6d9686a2d5b | 780 | N | https://musescore.com/openscore-transcriptions/scores/4794827 |
+| C03 | classical | Fur Elise | Ludwig van Beethoven | 1888 | Public Domain | Mutopia Project (Stelios Samelis) | 7590 | 1c12c21c7bbf | 905 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931 |
+| C04 | classical | Sonata No. 8 "Pathetique" (1st Movement: Grave, Allegro molto e con brio) - Op. 13 | L. V. Beethoven | 1908 | Public Domain | Mutopia Project (Chris Sawer) | 37697 | cfe2b0122270 | 4285 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299 |
+| C05 | classical | Sonata No. 8 "Pathetique" (2nd Movement: Adagio cantabile) - Op. 13 | L. V. Beethoven | 1910 | Public Domain | Mutopia Project (Chris Sawer) | 13382 | 92c685ca9800 | 1629 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295 |
+| C06 | classical | Sonata No. 8 "Pathetique" (3rd Movement: Rondo) - Op. 13 | L. V. Beethoven | 1908 | Public Domain | Mutopia Project (Chris Sawer) | 21362 | e0e27f158b9e | 2385 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=296 |
+| C07 | classical | Piano Sonata in C Minor - KV. 457 (1st Movement) - KV 457 | W. A. Mozart | 1918 | Public Domain | Mutopia Project (Will Oram) | 20899 | 2361be7e5ad5 | 2160 | Y | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=356 |
+| C08 | classical | Piano Sonata in C Minor - KV. 457 (2nd Movement) - KV 457 | W. A. Mozart | 1918 | Public Domain | Mutopia Project (Will Oram) | 17611 | 5e9d640ea30f | 1860 | Y | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=357 |
+| C09 | classical | Piano Sonata in C Minor - KV. 457 (3rd Movement) - KV 457 | W. A. Mozart | 1918 | Public Domain | Mutopia Project (Will Oram) | 21088 | 8854cb50a05e | 2168 | Y | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=358 |
+| C10 | classical | Prelude: Op. 28, No. 4 ('Suffocation') | F. F. Chopin | 1879 | Public Domain | Mutopia Project (Magnus Lewis-Smith) | 5444 | c1d7e05aa4e6 | 600 | Y | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468 |
+| C11 | classical | Three Waltzes, Op. 64 - complete | Frederic Chopin | 1878 | CC0-1.0 | MuseScore contributor / PDMX v9 (OpenScore) | 38961 | 5d7ebfcaece0 | 5292 | Y | https://musescore.com/openscore/scores/5419746 |
+| C12 | classical | Clair de Lune | Claude Debussy | 1905 | Public Domain | Mutopia Project (Keith OHara) | 12476 | 4eee9a1546ff | 1468 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778 |
+| C13 | classical | Premiere Arabesque - L66 No.1 | C. Debussy | 1904 | Public Domain | Mutopia Project (Keith OHara) | 13154 | 6732dc10799e | 1448 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1777 |
+| C14 | classical | Moments Musicaux No. 3 in F Minor - D.780 (Op. 94, No. 3) | F. Schubert | 1827 | Public Domain | Mutopia Project (Claude Chaudron) | 9097 | 77b5ccc3a0f3 | 1059 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1023 |
+| C15 | classical | Traumerei - Op. 15, No. 7 | R. Schumann | 1900 | Public Domain | Mutopia Project (Ying-Chun Liu) | 3708 | 6e0045d5783f | 339 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504 |
+| C16 | classical | Old French Song - Op. 39, No. 16 | P. I. Tchaikovsky | 1904 | Public Domain | Mutopia Project (David McNamara) | 1900 | 112c3b61dab5 | 188 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080 |
+| C17 | classical | Wedding-day at Troldhaugen - O 65 | E. Grieg | 1903 | Public Domain | Mutopia Project (David Whipple) | 34809 | 668205876de4 | 3828 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=781 |
+| C18 | classical | Sonate I, I - Allegro con brio - Hob. XVI:27 | F. J. Haydn | 1880 | Public Domain | Mutopia Project (Bas Wassink) | 12553 | 2f1eb6005ff4 | 1475 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=185 |
+| R01 | ragtime | Maple Leaf Rag | S. Joplin | 1899 | Public Domain | Mutopia Project (Chris Sawer) | 21518 | 3dd712a85fab | 2566 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=23 |
+| R02 | ragtime | Peacherine Rag | S. Joplin | 1901 | Public Domain | Mutopia Project (Antonio Palama) | 12147 | 5185a564754c | 1425 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=335 |
+| R03 | ragtime | Sun Flower Slow Drag | S. Joplin | 1901 | Public Domain | Mutopia Project (Daniel Skarda) | 22563 | 5faa1c6ac857 | 2691 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=465 |
+| R04 | ragtime | The Entertainer | S. Joplin | 1902 | Public Domain | Mutopia Project (Chris Sawer) | 22084 | 33e4e81ee64f | 2621 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263 |
+| R05 | ragtime | A Breeze From Alabama | S. Joplin | 1902 | Public Domain | Mutopia Project (Daniel Skarda) | 24691 | a00bf43899cc | 2946 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=485 |
+| R06 | ragtime | Search-Light Rag | S. Joplin | 1907 | Public Domain | Mutopia Project (Chris Sawer) | 21742 | d85746cb6bfe | 2602 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=275 |
+| R07 | ragtime | Pineapple Rag | S. Joplin | 1908 | Public Domain | Mutopia Project (Coyau) | 21312 | a8ff24b34090 | 2483 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1899 |
+| R08 | ragtime | Sugar Cane | S. Joplin | 1908 | Public Domain | Mutopia Project (Daniel Skarda) | 22011 | 32e26601701b | 2614 | N | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=467 |
+| R09 | ragtime | Solace | S. Joplin | 1909 | Public Domain | Mutopia Project (Magnus Lewis-Smith) | 18258 | 21ef2b529c4c | 2164 | Y | https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=482 |
+| R10 | ragtime | Carolina Fox Trot (1914) | Will H. Vodery | 1914 | CC0-1.0 | MuseScore contributor / PDMX v9 (crono23) | 13172 | 929591e8a96c | 2051 | N | https://musescore.com/user/13824426/scores/4354846 |
+| R11 | ragtime | The Entertainer - live piano MIDI | Scott Joplin | 1902 | Public Domain | Wikimedia Commons (IE (English Wikipedia)) | 18077 | ec0801cdc727 | 2655 | Y | https://commons.wikimedia.org/wiki/File:The_Entertainer_-_Scott_Joplin.mid |
+| T01 | traditional | Dokkoisho | Traditional Japanese; arranged by Rudolf Dittrich | 1895 | Public Domain | Daisyfield Music Archive (Tom Potter) | 4252 | 4f93ee69e08f | 470 | Y | https://www.daisyfield.com/music/htm/japan/Dokkoisho.htm |
+| T02 | traditional | Ha-Uta | Traditional Japanese; arranged by Rudolf Dittrich | 1895 | Public Domain | Daisyfield Music Archive (Tom Potter) | 5979 | d17984664a31 | 642 | Y | https://www.daisyfield.com/music/htm/japan/Ha-Uta.htm |
+| T03 | traditional | Jizuki-Uta - Workmen's Song | Traditional Japanese; arranged by Rudolf Dittrich | 1894 | Public Domain | Daisyfield Music Archive (Tom Potter) | 5817 | 5dd6eddd6ce4 | 538 | Y | https://www.daisyfield.com/music/htm/japan/Jizuki-Uta.htm |
+| T04 | traditional | Koito Utatote - Come Here to Sado | Traditional Japanese; arranged by Rudolf Dittrich | 1895 | Public Domain | Daisyfield Music Archive (Tom Potter) | 5150 | aa186948ad7f | 476 | Y | https://www.daisyfield.com/music/htm/japan/Koito-Utatote.htm |
+| T05 | traditional | Kon-In No Uta - Wedding Song | Traditional Japanese; arranged by Rudolf Dittrich | 1894 | Public Domain | Daisyfield Music Archive (Tom Potter) | 6755 | a530b5967973 | 745 | N | https://www.daisyfield.com/music/htm/japan/Kon-In-No-Uta.htm |
+| T06 | traditional | Matsuri-Bayashi - Festival Song | Traditional Japanese; arranged by Rudolf Dittrich | 1894 | Public Domain | Daisyfield Music Archive (Tom Potter) | 4995 | a939fdd46cc9 | 522 | Y | https://www.daisyfield.com/music/htm/japan/Matsuri-Bayashi.htm |
+| T07 | traditional | Sakura - Cherry Blossoms | Traditional Japanese; arranged by Rudolf Dittrich | 1894 | Public Domain | Daisyfield Music Archive (Tom Potter) | 7245 | ece62568ad07 | 694 | Y | https://www.daisyfield.com/music/htm/japan/Sakura.htm |

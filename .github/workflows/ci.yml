@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (JS + Python + Parity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Manifest and docs parity
+        run: python3 -c "import tests.run_all as r; r.check_manifest(); r.check_docs_parity()"
+
+      - name: JavaScript syntax, unit, and adversarial tests
+        run: python3 -c "import shutil, tests.run_all as r; r.run_js_tests(node_cmd=shutil.which('node'))"
+
+      - name: Python server and HTTP tests
+        run: python3 -m unittest tests/test_serve.py tests/test_blackbox_http.py tests/test_discord_party.py tests/test_asterisk_bridge.py -v

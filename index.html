@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DayAmp — a classic skin for Spotify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/css/base.css">
+<link rel="stylesheet" href="/src/css/windows.css">
+<link rel="stylesheet" href="/src/css/overlays.css">
+</head>
+<body>
+<div id="wall"><canvas id="cyber"></canvas><canvas id="mgcv"></canvas><div id="phbg"><img id="ph0" alt=""><img id="ph1" alt=""><video id="phv0" muted loop playsinline preload="metadata"></video><video id="phv1" muted loop playsinline preload="metadata"></video></div><div id="kara"><div class="k1"></div><div class="k2"></div></div><div id="sngov"><canvas id="sngovc"></canvas></div></div>
+<div id="stack"><div id="wob">
+
+  <div class="win focus" id="main"><div id="clips"><i></i><i></i></div>
+    <div class="tb" data-drag="main"><span class="tbtn" id="m_opt" title="Menu" aria-label="Menu">≡</span><span class="stripes"></span><span class="ttl">DAYAMP</span><a class="oicchip" id="m_sing" hidden title="This song has a chart: sing it (mic on, from the count-in)">SING ▸</a><span class="stripes"></span>
+      <span class="tbtn" id="m_shade" title="Shade" aria-label="Shade window">–</span><span class="tbtn" id="m_dbl" title="Size: fit to screen / 1x / 2x" aria-label="Window scale">□</span></div>
+    <div class="abs lcd bev-in" id="display">
+      <div class="abs" id="clutter">
+        <span id="c_o" title="Menu: themes, effects, account">O</span>
+        <span id="c_a" title="Next theme (T)">A</span>
+        <span id="c_i" title="Track info">I</span>
+        <span id="c_d" title="Size: fit to screen / 1x / 2x">D</span>
+        <span id="c_v" title="Visuals window: MilkDrop, M.U.G.E.N., Photos (M)">V</span>
+      </div>
+      <svg class="abs" id="playind" viewBox="0 0 8 9"></svg>
+      <div class="abs" id="time" title="Click: elapsed / remaining"><span id="tval">00:00</span></div>
+      <div class="abs" id="skd"><i></i><i></i><i></i><i></i></div>
+      <canvas class="abs" id="vis" width="76" height="16" title="Click: spectrum / scope / off"></canvas>
+    </div>
+    <canvas class="abs" id="skt" width="275" height="60"></canvas>
+    <div class="abs lcd bev-in" id="marq" aria-live="polite"></div>
+    <div class="abs lcd bev-in mini" id="kbps">320</div><div class="abs lbl" id="kbpsl">kbps</div>
+    <div class="abs lcd bev-in mini" id="khz">44</div><div class="abs lbl" id="khzl">kHz</div>
+    <div class="abs" id="mono">mono</div><div class="abs on" id="stereo">stereo</div>
+    <div class="abs tog" id="like" title="Like this song (L)">♥</div>
+    <div class="abs hs" id="vol" title="Volume"><div class="knob"></div></div>
+    <div class="abs hs" id="bal" title="Balance (local files)"><div class="knob"></div></div>
+    <div class="abs tog on" id="eqt">EQ</div><div class="abs tog on" id="plt">PL</div>
+    <div class="abs hs bev-in" id="pos" title="Seek"><div class="knob"></div></div>
+    <div class="tr" id="b_prev" title="Previous (Z)" aria-label="Previous track"><svg viewBox="0 0 13 10"><rect x="0" y="1" width="2" height="8"/><path d="M2 5 7 1v8zM7 5l5-4v8z"/></svg></div>
+    <div class="tr" id="b_play" title="Play (X)" aria-label="Play"><svg viewBox="0 0 13 10"><path d="M3 0l8 5-8 5z"/></svg></div>
+    <div class="tr" id="b_pause" title="Pause (C)" aria-label="Pause"><svg viewBox="0 0 13 10"><rect x="3" y="0" width="3" height="10"/><rect x="8" y="0" width="3" height="10"/></svg></div>
+    <div class="tr" id="b_stop" title="Stop (V)" aria-label="Stop"><svg viewBox="0 0 13 10"><rect x="2" y="0" width="9" height="10"/></svg></div>
+    <div class="tr" id="b_next" title="Next (B)" aria-label="Next track"><svg viewBox="0 0 13 10"><path d="M1 1l5 4-5 4zM6 1l5 4-5 4z"/><rect x="11" y="1" width="2" height="8"/></svg></div>
+    <div class="tr" id="b_ej" title="Open playlists" aria-label="Open playlists"><svg viewBox="0 0 13 10"><path d="M6.5 0 12 6H1z"/><rect x="1" y="7" width="11" height="3"/></svg></div>
+    <div class="abs tog" id="shuf">SHUFFLE</div><div class="abs tog" id="rep">REP</div>
+    <svg class="abs" id="bolt" viewBox="0 0 18 18"><title>Chrono Tuner</title><circle cx="9" cy="9" r="8.5" fill="var(--lcd)" stroke="var(--hi)"/><path d="M10.5 2 4.5 10h4l-1.5 6 6-8.5h-4z" fill="var(--acc)"/></svg>
+  </div>
+
+  <div class="win" id="eq">
+    <div class="tb" data-drag="eq"><span class="stripes"></span><span class="ttl">DAYAMP EQUALIZER</span><span class="stripes"></span><span class="tbtn" data-close="eq">×</span></div>
+    <div class="abs tog on" id="eqon">ON</div><div class="abs tog" id="eqauto">AUTO</div>
+    <canvas class="abs lcd bev-in" id="eqgraph" width="113" height="19"></canvas>
+    <div class="abs tog" id="eqpre">PRESETS</div>
+    <div class="abs" id="eqscale">+12<br>&nbsp;0<br>-12</div>
+    <div id="eqsliders"></div>
+  </div>
+
+  <div class="win" id="pl">
+    <div class="tb" data-drag="pl"><span class="stripes"></span><span class="ttl">DAYAMP PLAYLIST</span><span class="stripes"></span><span class="tbtn" data-close="pl">×</span></div>
+    <div class="abs bar" id="plbar">
+      <div class="tog on" data-view="lists">LISTS</div><div class="tog" data-view="liked">LIKED</div><div class="tog" data-view="queue">QUEUE</div>
+      <div class="tog" data-view="recent">RECENT</div><div class="tog" data-view="search">SEARCH</div><div class="tog" data-view="devices">DEVICE</div>
+    </div>
+    <form class="abs" id="plsearch"><input id="q" placeholder="filter · enter to search" autocomplete="off"><div class="tog" id="qclr" title="Clear search">×</div><div class="tog" id="qgo" style="width:26px">GO</div></form>
+    <div class="abs lcd bev-in" id="list"></div>
+    <div class="abs" id="plfoot"><div class="tog" id="plback">BACK</div><div class="lcd bev-in line" id="plstat" aria-live="polite">—</div><div class="tog" id="plmore">MORE</div></div>
+  </div>
+
+  <div class="win" id="viz">
+    <div class="tb" data-drag="viz"><span class="stripes"></span><span class="ttl">DAYAMP VISUALS</span><span class="stripes"></span><span class="tbtn" data-close="viz">×</span></div>
+    <div class="abs bar" id="vizsrc" role="group" aria-label="Visual source">
+      <div class="tog on" id="vs_milk" title="MilkDrop beat-reactive shader visualizer">MILK</div>
+      <div class="tog" id="vs_mugen" title="M.U.G.E.N. retro fighting stages">STAGE</div>
+      <div class="tog" id="vs_photo" title="Photos &amp; Scrapbook stages">PHOTO</div>
+      <div class="tog" id="vs_cyber" title="3D Gibson geometric stage">3D</div>
+      <div class="tog sm2" id="vs_studio" title="Open active source studio or TV Mode">STUDIO</div>
+    </div>
+    <div class="abs bev-in" id="vizhole" title="Double-click: fullscreen"><canvas id="mdc"></canvas><canvas id="mdo"></canvas><div id="vizmsg">CLICK ANYWHERE<br>TO IGNITE VISUALS</div></div>
+    <div class="abs lcd bev-in line" id="pname">—</div>
+    <div class="abs bar" id="vizbar">
+      <div class="tog sm" id="v_prev" title="Previous preset or stage ([)">◂</div><div class="tog sm" id="v_next" title="Next preset or stage (])">▸</div>
+      <div class="tog sm" id="v_fav" title="Favourite this preset">★</div>
+      <div class="tog" id="v_rnd" title="Random preset or shuffle">RND</div>
+      <div class="tog on" id="v_mode" title="DNA: every song gets its own preset · AUTO: change every 25s · FAVS: starred only · HOLD: stay put">DNA</div>
+      <div class="tog" id="v_wall" title="Paint the desktop with it">WALL</div>
+      <div class="tog" id="v_full" title="Fullscreen">FULL</div>
+      <div class="tog sm" id="v_menu" title="Visuals options: switch source, studios, brightness, reduce flashing, audio source, TV mode">≡</div>
+    </div>
+  </div>
+
+  <div class="win" id="stp">
+    <div class="tb" data-drag="stp"><span class="stripes"></span><span class="ttl">DAYAMP STEPS</span><span class="stripes"></span><a class="oicchip" id="stpoic" hidden></a><span class="tbtn" data-close="stp">×</span></div>
+    <canvas class="abs bev-in" id="stpcv" title="Wheel: level"></canvas>
+    <div class="abs lcd bev-in line" id="stpstat">—</div>
+    <div class="abs bar" id="stpbar">
+      <div class="tog sm" id="s_dn" title="Easier">◂</div><div class="tog" id="s_lv" title="Level 1 to 10 (wheel over the lanes)">LV 5</div><div class="tog sm" id="s_up" title="Harder">▸</div>
+      <div class="tog" id="s_src" title="Make the arrows (and MilkDrop) follow the real sound of the song. Click, pick this tab and tick “Also share tab audio”. Lit = following. Click again to stop.">FOLLOW</div>
+      <div class="tog" id="s_sm" title="Simfile for this song: load a .sm or .ssc file (or drop one on this window) and its chart plays in place of the predicted arrows. Kept in this browser.">SM</div>
+      <div class="tog" id="s_bg" title="The backdrop: MilkDrop, a MUGEN stage of your own, or your own photos. Behind the lanes on the stage, and behind the windows as wallpaper. Also in the options menu.">BG</div>
+      <div class="tog" id="s_play" title="Play: your four keys (D F J K unless you changed them) hit the lanes and every arrow is judged. Esc stops.">PLAY</div>
+    </div>
+    <div class="abs bar" id="stpbar2">
+      <div class="tog" id="s_dir" title="Scroll direction">UP</div><div class="tog" id="s_spd" title="Scroll speed in BPM-independent C-units (C200 to C2000). Click: +100. Wheel: ±25.">C450</div>
+      <div class="tog" id="s_judge" title="Timing judge window: higher numbers tighten hit tolerances (J4 = standard; click or wheel)">J4</div>
+      <div class="tog" id="s_stage" title="Stage: MilkDrop fills the window and the lanes stand over it. Esc or double-click leaves.">STAGE</div>
+      <div class="tog" id="s_keys">DFJK</div>
+      <div class="tog" id="s_set" title="Setup: scroll direction, speed, judge, timing offset, what the arrows follow, your keys and controller. On the stage: right-click the lanes or tap Alt.">SETUP</div>
+      <div class="tog" id="s_ofs" title="Timing offset. AUTO sets it from your own hits. Wheel: set it by hand, 1 ms a notch. Click: back to AUTO.">OFS AUTO</div>
+    </div>
+  </div>
+
+  <div class="win" id="tun">
+    <div class="tb" data-drag="tun"><span class="stripes"></span><span class="ttl">CHRONO TUNER</span><span class="stripes"></span><span class="tbtn" data-close="tun">×</span></div>
+    <div class="abs lcd bev-in" id="tyear">1997</div>
+    <div class="abs lcd bev-in line" id="tstat" aria-live="polite" style="height:12px;line-height:11px">NO SIGNAL — PICK A YEAR</div>
+    <div class="abs bar" id="tunbar">
+      <div class="tog" id="t_dn" style="flex:.45" title="Previous year">◂</div><div class="tog" id="t_up" style="flex:.45" title="Next year">▸</div>
+      <div class="tog" id="t_era" title="Lock SCAN to a decade, or WALK (+1 year each track)">ALL</div>
+      <div class="tog" id="t_scan" title="Spin to a random year (inside the chosen era)">SCAN</div>
+      <div class="tog" id="t_deep" title="Crate-dig deeper cuts (skips mega-hits & remasters; re-tunes immediately)">DEEP</div>
+      <div class="tog" id="t_gen" title="Lock to the current Noise Atlas genre (Year × Genre crossover)">×GEN</div>
+      <div class="tog" id="t_more" title="Toggle expanded crate (25+ songs shown in Playlist on tune/scan); right-click to pull +10 now">MORE</div>
+      <div class="tog" id="t_hiss" style="flex:.75" title="Radio static while tuning: soft · full · off">HISS</div>
+    </div>
+    <canvas class="abs lcd bev-in" id="dial" width="259" height="50"></canvas>
+    <div class="abs lbl" id="tunhint">DRAG THE NEEDLE THROUGH TIME · LET GO TO LOCK ON</div>
+  </div>
+
+  <div class="win" id="art">
+    <div class="tb" data-drag="art"><span class="stripes"></span><span class="ttl">ALBUM ART</span><span class="stripes"></span><span class="tbtn" data-close="art">×</span></div>
+    <div class="abs bev-in" id="cover">NO DISC</div>
+  </div>
+
+  <div class="win" id="lyr">
+    <div class="tb" data-drag="lyr"><span class="stripes"></span><span class="ttl">DAYAMP LYRICS</span><span class="stripes"></span><span class="tbtn" data-close="lyr">×</span></div>
+    <div class="abs lcd bev-in" id="lyrlist"></div>
+    <div class="abs bar" id="lyrbar">
+      <div class="tog" id="l_kara" title="Big lyrics over the MilkDrop wallpaper (K)">KARAOKE</div>
+      <div class="tog" id="l_early" title="Lyrics running late? Nudge them earlier">◂ 0.5s</div><div class="tog" id="l_late" title="Lyrics running early? Nudge them later">0.5s ▸</div>
+      <div class="tog" id="l_menu" title="Lyrics options: karaoke look, timing" style="flex:.45">≡</div>
+      <div class="lcd bev-in line" id="lyrstat">—</div>
+    </div>
+  </div>
+  <div class="win" id="sng">
+    <div class="tb" data-drag="sng"><span class="stripes"></span><span class="ttl">DAYAMP SING</span><span class="stripes"></span><a class="oicchip" id="sngoic" hidden></a><span class="tbtn" data-close="sng">×</span></div>
+    <canvas class="abs lcd bev-in" id="sngc"></canvas>
+    <div class="abs bar" id="sngbar">
+      <div class="tog" id="s_mic" title="Start or stop listening to your microphone (pitch only, nothing is recorded or sent)">MIC</div>
+      <div class="tog" id="s_sngstage" style="flex:.8" title="Full-screen Sing Stage over active backdrop (Esc exits)">FULL</div>
+      <div class="tog" id="s_free" style="flex:.72" title="Just Sing-Along: chartless feelgood karaoke over any song">FREE</div>
+      <div class="tog" id="s_diff" style="flex:1.05;white-space:nowrap" title="Difficulty: Stage (forgiving default), Shower (super casual), Exact Easy/Med/Pro">STAGE</div>
+      <div class="tog" id="s_mode" style="flex:.95;white-space:nowrap" title="Party mode: Solo, FFA 4P, Duet (Harmony x1.5), Showdown, Hot Mic">SOLO</div>
+      <div class="tog" id="s_drive" style="flex:.85;white-space:nowrap" title="Unleash 2X Encore Drive hype boost (O) once 50% charged">ENCORE</div>
+      <div class="tog" id="s_early" title="Notes arrive too late? Move the chart earlier" style="flex:.4">◂</div><div class="tog" id="s_late" title="Notes arrive too early? Move the chart later" style="flex:.4">▸</div>
+      <div class="tog" id="s_help" title="How to play" style="flex:.38">?</div><div class="tog" id="s_menu" title="Sing options: DayBand, performers, chart builder, switchboard, modes" style="flex:.38">≡</div>
+    </div>
+    <div class="abs lcd bev-in line" id="sngstat">-</div>
+    <div id="snghelp" hidden><b>HOW TO PLAY · STAGE MODE</b><button type="button" id="sh_ok">Got it</button>
+      <svg viewBox="0 0 74 36" aria-hidden="true"><rect x="2" y="14" width="46" height="8" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="14" width="26" height="8" rx="3" fill="#ffc93c"/><path d="M2 18H28" stroke="#5ef2ff" stroke-width="2"/><path d="M30 6H46M30 30H46" stroke="#ff5a5a" stroke-width="2" stroke-dasharray="3 2"/><text x="50" y="9" font-size="8" fill="currentColor">high</text><text x="50" y="21" font-size="8" fill="#ffc93c">ok</text><text x="50" y="33" font-size="8" fill="currentColor">low</text></svg>
+      <ol><li>Higher bars = higher notes; any octave works! Toggle <b>Strict Pitch</b> in <b>≡</b>.</li>
+      <li>Fill <b>Encore Drive</b> on glowing Hype phrases and press <b>ENCORE</b> (or <b>O</b>) for 2x hype (up to 8x).</li>
+      <li>No chart loaded? Try <b>Demo Jam</b>, <b>Just Sing</b> (synced lyrics), or <b>Quick Chart Builder</b> in <b>≡</b>.</li>
+      <li>Connect up to 4 phones or call-in guests via <b>Sing ≡</b> (FFA 4P, Duet, Showdown, Hot Mic, or <b>DayBand Co-op</b>).</li>
+      <li>Pick custom <b>Stage Performers</b> and export or pin an <b>Encore Scorecard PNG</b> after any song.</li></ol></div>
+    <div id="sngres" hidden><button id="sr_again" title="From the count-in again (Enter)">Play again <kbd>Enter</kbd></button><button id="sr_next" title="The next song in the list (N)">Next song <kbd>N</kbd></button><button id="sr_poster" title="Download 1200x800 Encore Scorecard PNG">Scorecard PNG</button><button id="sr_pin" title="Pin Encore Scorecard into Scrapbook &amp; Song Kit">Pin to Scrapbook</button><button id="sr_close" title="Close the results (Esc)">× <kbd>Esc</kbd></button><button id="sr_skip" title="Jump to the count-in before the first line (Enter)" hidden>Skip intro <kbd>Enter</kbd></button><button id="sr_demo" title="Launch a built-in DayAmp vocal jam track (no setup needed)" hidden>Demo Jam</button><button id="sr_qchart" title="Build a playable chart from synced LRCLIB lyrics or Hum &amp; Tap" hidden>Quick Chart</button><button id="sr_find" title="Search the UltraStar Database for this song (opens a new tab; the title is copied too)" hidden>Find a chart ↗</button><button id="sr_load" title="Load the chart's .txt (or drop it on this window)" hidden>Load .txt…</button></div>
+    <input type="file" id="s_file" accept=".txt,text/plain" style="display:none">
+  </div>
+
+  <div class="win" id="atl">
+    <div class="tb" data-drag="atl"><span class="stripes"></span><span class="ttl">NOISE ATLAS</span><span class="stripes"></span><span class="tbtn" data-close="atl">×</span></div>
+    <div class="abs lcd bev-in line" id="astat">CLICK A GENRE · WHEEL ZOOMS · DRAG PANS</div>
+    <input class="abs" id="afind" placeholder="find genre…" autocomplete="off" spellcheck="false">
+    <canvas class="abs lcd bev-in" id="atlas"></canvas>
+    <div class="abs bar" id="atlbar">
+      <div class="tog on" id="a_mode" title="Playlist style: Sound · Pulse · Edge · Intro">SOUND</div>
+      <div class="tog" id="a_drift" title="Slide to nearest unheard genre with a visual trail">DRIFT</div>
+      <div class="tog" id="a_leap" title="Jump to random unheard genres across the map">LEAP</div>
+      <div class="tog" id="a_pace" style="flex:.75" title="Scanner pace: 20s · 45s · FULL song">20s</div>
+      <div class="tog" id="a_more" style="flex:.85" title="Toggle live discovery feed: show more songs from each genre in the Playlist window">MORE</div>
+      <div class="tog" id="a_radar" title="Radar blend: mix tracks from the 5 closest neighboring genres">RADAR</div>
+      <div class="tog" id="a_here" style="flex:.8" title="Where does the current artist live on the map?">HERE</div>
+      <div class="tog" id="a_fit" style="flex:.6" title="Reset zoom & clear bridge/radar">FIT</div>
+    </div>
+    <a class="abs" id="acredit" href="https://everynoise.com/" target="_blank" rel="noopener" title="Open Every Noise at Once">A TRIBUTE TO EVERY NOISE AT ONCE BY GLENN McDONALD · EVERYNOISE.COM ↗</a>
+  </div>
+
+  <div class="win" id="amap">
+    <div class="tb" data-drag="amap"><span class="stripes"></span><span class="ttl">AREA CODES</span><span class="stripes"></span><span class="tbtn" data-close="amap">×</span></div>
+    <div class="abs lcd bev-in line" id="amstat">-</div>
+    <canvas class="abs bev-in" id="amcv"></canvas>
+    <div class="abs bar" id="ambar">
+      <div class="tog" id="am_dial" title="Each stop's song after the one playing, in order: a road trip">DIAL ROUTE</div><div class="tog" id="am_undo" title="Take the last stop off">UNDO</div>
+      <div class="tog" id="am_clear" title="An empty road">CLEAR</div><div class="tog" id="am_shuf" title="The same stops, another order">SHUFFLE</div>
+      <div class="tog" id="am_fit" title="The whole map (wheel or pinch zooms, drag pans)">FIT</div><div class="tog" id="am_box" title="Back to the Little Blue Box">BLUE BOX</div>
+    </div>
+  </div>
+</div></div>
+
+<div id="idle" data-layout="cinema" aria-label="DayAmp TV Mode">
+  <div id="idstage">
+    <div id="idclkwrap"><div id="idclock"></div><div id="iddate"></div></div>
+    <div id="idlyr" hidden><div class="idl_prev" id="idl_prev"></div><div class="idl_cur" id="idl_cur"></div><div class="idl_next" id="idl_next"></div></div>
+    <div id="idcard">
+      <div id="idartwrap" class="no-art"><div id="idvinyl" aria-hidden="true"><i></i></div><img id="idart" alt=""></div>
+      <div id="idtxt">
+        <div class="idmeta"><span id="idsrc" class="idbadge">DAYAMP</span><span id="idalbum"></span></div>
+        <div id="idttl"></div>
+        <div id="idsub"></div>
+        <div class="idprog_row"><span id="idelap">00:00</span><div id="idbar"><i></i></div><span id="idrem">-00:00</span></div>
+        <div class="idfoot"><canvas id="idspec" width="152" height="24" aria-hidden="true"></canvas><div id="idnext"></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="idhint">PRESS ESC OR SHIFT+T TO EXIT TV MODE - MOVE MOUSE FOR CONTROLS</div>
+  <div id="tv_wand_pop" role="dialog" aria-label="Scrapbook Photo Wand" hidden></div>
+  <div id="tvhud" role="toolbar" aria-label="TV Mode controls" inert>
+    <div class="tvh_grp tvh_trans">
+      <button type="button" id="tv_prev" title="Previous track (Z)" aria-label="Previous track"><svg viewBox="0 0 13 10" aria-hidden="true"><rect x="0" y="1" width="2" height="8"/><path d="M2 5 7 1v8zM7 5l5-4v8z"/></svg></button>
+      <button type="button" id="tv_play" title="Play / Pause (Space)" aria-label="Play or pause"><svg viewBox="0 0 13 10" aria-hidden="true"><path id="tv_play_ico" d="M3 0l8 5-8 5z"/></svg></button>
+      <button type="button" id="tv_next" title="Next track (B)" aria-label="Next track"><svg viewBox="0 0 13 10" aria-hidden="true"><path d="M1 1l5 4-5 4zM6 1l5 4-5 4z"/><rect x="11" y="1" width="2" height="8"/></svg></button>
+    </div>
+    <div class="tvh_grp tvh_vol"></div>
+    <div class="tvh_grp tvh_scene">
+      <button type="button" id="tv_bg" title="Choose live backdrop">BG: MilkDrop</button>
+      <button type="button" id="tv_bgnext" title="Cycle live backdrop">Next BG</button>
+      <button type="button" id="tv_lay" title="Switch TV layout preset">Layout: Cinema</button>
+      <button type="button" id="tv_art" title="Album art size & style options (A)">Art: Std</button>
+      <button type="button" id="tv_wand" hidden aria-expanded="false" aria-controls="tv_wand_pop" title="Scrapbook Photo Wand: vibes, layout & phone QR upload">Photo Wand</button>
+      <button type="button" id="tv_lyr" class="on" aria-pressed="true" title="Toggle synced lyrics overlay (L)">Lyrics: ON</button>
+    </div>
+    <div class="tvh_grp tvh_sys">
+      <button type="button" id="tv_fs" aria-pressed="false" title="Toggle browser fullscreen (F)">Fullscreen</button>
+      <button type="button" id="tv_exit" class="tvh_exit" title="Exit TV Mode (Esc / Shift+T)">Exit TV [Esc]</button>
+    </div>
+  </div>
+</div>
+<style id="skinCss"></style>
+<div id="menu"></div>
+<div id="tips"></div>
+<div id="newver" title="DayAmp has been updated since this tab was opened">NEW VERSION · CLICK TO RELOAD</div>
+<div id="setup"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgh"><div class="h" id="dlgh">DayAmp Setup — connect Spotify</div><button type="button" class="dx" id="dlgx" title="Close (Esc)" aria-label="Close dialog">×</button><div class="b" id="setupBody"></div></div></div>
+
+<script src="/src/js/sing-pitch.js"></script>
+<script src="/src/js/mic-page.js"></script>
+<script src="/src/js/party-page.js"></script>
+<script src="/src/js/boot-loader.js"></script>
+</body>
+</html>
